@@ -9,7 +9,7 @@ Kitobdan («Ruhiy tarbiya», «Riyozus solihiyn») o'qilgan yaxshi xulqlarni hay
 ## Yangi versiya chiqarish
 1. `web/index.html` yoki `android/` ga o'zgartirish kiritish.
 2. `KEYSTORE=... KS_PASS=... ./android/build.sh <versionCode> <versionName>` (versionCode har safar oshadi).
-3. GitHub'da `v<versionName>` relizini ochib, `android/build/ruhiy-tarbiya.apk` ni yuklash.
+3. APK ni `releases/ruhiy-tarbiya-<versionName>.apk` nomi bilan omborga qo'shish.
 4. `version.json` dagi `versionCode`, `versionName`, `apk` va `notes` ni yangilash.
 
 Imzo kaliti omborda saqlanmaydi. Yangilanish telefonga o'rnatilishi uchun har doim o'sha kalit bilan imzolash shart.
