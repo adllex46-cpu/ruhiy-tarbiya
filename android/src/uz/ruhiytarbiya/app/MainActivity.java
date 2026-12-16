@@ -44,7 +44,9 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack(); else super.onBackPressed();
+        web.evaluateJavascript("window.rtBack ? rtBack() : false", new android.webkit.ValueCallback<String>() {
+            public void onReceiveValue(String v) { if (!"true".equals(v)) finish(); }
+        });
     }
 
     class Bridge {

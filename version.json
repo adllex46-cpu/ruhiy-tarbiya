@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
-  "apk": "https://raw.githubusercontent.com/adllex46-cpu/ruhiy-tarbiya/main/releases/ruhiy-tarbiya-1.1.apk",
-  "notes": "Ilova ichida yangilanish tekshiruvi qo'shildi. Endi yangi versiya chiqsa, ilova o'zi xabar beradi."
+  "versionCode": 3,
+  "versionName": "1.2",
+  "apk": "https://raw.githubusercontent.com/adllex46-cpu/ruhiy-tarbiya/main/releases/ruhiy-tarbiya-1.2.apk",
+  "notes": "Arabcha iboralar o'zbekcha ma'nosi bilan almashtirildi. Yangi: kirill yozuvi, qorong'i rejim, katta matn, kun hikmati, so'nggi 30 kun sarhisobi, kechagi kunni to'ldirish."
 }
