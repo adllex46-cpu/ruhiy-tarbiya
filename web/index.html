@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruhiy tarbiya</title>
+<meta name="claude:search" content="Kitobdan o‘qilgan yaxshi xulqlarni hayotga ko‘chirish va illatlardan asta chekinish uchun shaxsiy yordamchi ilova. Foydalanuvchi xulq yoki illatni tanlaydi, «Agar ..., men ...» qarorini yozadi, ertalab niyat qiladi va kechqurun ayblamasdan muhosaba qiladi. To‘q yashil sarlavha, ravoq shaklidagi rasm va oddiy kundalik. Odat kuzatuvchi, muhosaba daftari, nafs tarbiyasi ilovasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1513);--ink:light-dark(#10201c,#e6efec);--mut:light-dark(#4f625d,#9db2ac);
+--em:light-dark(#0f4a3c,#0f3a30);--emi:#f3efe2;--gold:#d9a43a;--line:light-dark(#dfe7e4,#22332f);
+--card:light-dark(#f4f8f6,#13211e);--soft:light-dark(#e7f1ed,#18302a);--warn:light-dark(#8a5a00,#f0c46a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:650;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(22px,3vw,28px)}h3{font-size:19px}
+p{margin:.3em 0 .8em}
+button,input,textarea,select{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--em);color:var(--emi);border-color:var(--em);font-weight:600}
+:root[data-theme=dark] .pri{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pri{background:var(--gold);color:#1a1400;border-color:var(--gold)}}
+.ghost{background:transparent;border-color:transparent;color:var(--mut);text-decoration:underline}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+label{display:block;font-weight:600;margin:12px 0 6px}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+header{background:var(--em);color:var(--emi)}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;opacity:.9}
+header .brand{font-family:Literata,serif;font-size:18px;font-weight:650}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:18px}
+.hero p{color:#cfe0d9;max-width:60ch}
+.hero svg{width:100%;max-height:300px}
+.qbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 18px;margin:10px 0}
+.qbox b{color:var(--gold);font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+.qbox .q{font-family:Literata,serif;font-size:clamp(18px,2.4vw,22px);line-height:1.3}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.hero .acts button{border-color:rgba(255,255,255,.35);background:transparent;color:var(--emi)}
+.hero .acts .now{background:var(--gold);color:#1a1400;border-color:var(--gold);font-weight:600}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero svg{max-height:150px;order:-1}}
+section{border-bottom:1px solid var(--line)}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:40px;border-radius:999px;padding:6px 14px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--em);color:var(--emi);border-color:var(--em)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--gold);color:#1a1400;border-color:var(--gold)}}
+.mut{color:var(--mut)}.small{font-size:14px}
+.reply{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tile{text-align:left;display:block;width:100%;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.tile b{display:block;font-family:Literata,serif;font-size:18px;font-weight:650;margin-bottom:4px}
+.tile span{color:var(--mut);font-size:14px;display:block}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--ink);margin-right:6px}
+.tag.i{background:light-dark(#fbeee0,#3a2a14);color:var(--warn)}
+.steps{list-style:none;padding:0;margin:8px 0}
+.steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:8px 0;align-items:start}
+.steps li i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:14px;font-weight:600}
+.steps li.done i{background:var(--em);border-color:var(--em);color:var(--emi)}
+.steps li.cur i{border-color:var(--gold);color:var(--ink)}
+.steps li.cur{font-weight:600}
+blockquote{margin:8px 0;padding:8px 14px;border-left:3px solid var(--gold);background:var(--card);border-radius:0 10px 10px 0}
+blockquote small{display:block;color:var(--mut);font-size:13px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;color:var(--mut);text-decoration:none;font-size:13px;gap:2px}
+nav.tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav.tabs a[aria-current=page]{color:var(--ink);font-weight:600}
+nav.tabs a[aria-current=page] svg{stroke:var(--gold)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:720px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:20px max(16px,4vw) 28px}
+.sheet .x{float:right}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;display:none;max-width:90%}
+.entry{border-left:2px solid var(--line);padding:4px 0 10px 14px;margin-left:4px}
+.entry h4{margin:0 0 4px;font-size:15px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.cmp{grid-template-columns:1fr}}
+.note{font-size:14px;color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:10px 14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top"><span class="brand">Ruhiy tarbiya</span><span id="today"></span></div>
+  <div id="heroSlot"></div>
+ </div>
+</header>
+<main id="main"></main>
+<nav class="tabs" aria-label="Bo‘limlar">
+ <a href="#bugun" data-v="bugun"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>Bugun</a>
+ <a href="#xarita" data-v="xarita"><svg viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>Xulqlar</a>
+ <a href="#yolim" data-v="yolim"><svg viewBox="0 0 24 24"><path d="M5 20c2-6 4-9 7-11s5-4 7-6"/><circle cx="5" cy="20" r="1.5"/><circle cx="19" cy="3" r="1.5"/></svg>Yo‘lim</a>
+ <a href="#haqida" data-v="haqida"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Haqida</a>
+</nav>
+<div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const CARDS=[
+// ---------- YAXSHI XULQLAR ----------
+{id:"ixlos",t:"x",n:"Ixlos",g:"Qalb",d:"Amalni faqat Alloh roziligi uchun qilish, odamlar maqtovini kutmaslik. Har ishdan oldin niyatni yangilash.",
+s:[["Qur’on, Bayyina 5","Ular dinni faqat Allohga xolis qilib ibodat qilishga buyurilgan edilar."],["Hadis (Buxoriy, Muslim)","Amallar niyatlarga ko‘radir; har kimga niyat qilgan narsasi bo‘ladi."]],
+k:["Ixlos va niyat bobi","Ixlos mavzusi"],v:["Ishda","Sadaqa va yordamda","Ijtimoiy tarmoqda","Ibodatda"],
+p:["Agar biror yaxshilik qilsam, men uni hech kimga aytmayman va ichimda «Alloh uchun» deyman.","Agar ishimni maqtashmasa, men xafa bo‘lish o‘rniga niyatimni eslayman."],r:["riyo","ujb"]},
+{id:"tavba",t:"x",n:"Tavba",g:"Qalb",d:"Xatoni tan olish, pushaymon bo‘lish, uni tark etish va qaytmaslikka azm qilish. Birovning haqqi bo‘lsa, uni qaytarish.",
+s:[["Qur’on, Zumar 53","Alloh rahmatidan noumid bo‘lmanglar, U barcha gunohlarni kechiradi."],["Qur’on, Tahrim 8","Allohga chin tavba bilan tavba qilinglar."]],
+k:["Tavba bobi","Tavba mavzusi"],v:["Xato qilganda","Kechki muhosabada","Birovni ranjitganda"],
+p:["Agar bugun kimnidir ranjitganimni sezsam, men ertaga uzr so‘rayman.","Agar eski odatim ustun kelsa, men o‘zimni so‘kmasdan istig‘for aytaman va keyingi qadamimni yozaman."],r:["muroqaba"]},
+{id:"sabr",t:"x",n:"Sabr",g:"Nafs",d:"Qiyinchilikda shikoyat qilmaslik, gunohdan o‘zini tiyish va toatda bardavom bo‘lish. Shoshilmaslik, tezda javob qaytarmaslik.",
+s:[["Qur’on, Baqara 153","Sabr va namoz bilan yordam so‘ranglar, Alloh sabrlilar bilandir."],["Hadis (Muslim)","Mo‘minning ishi ajoyib: yaxshilik yetsa shukr qiladi, zarar yetsa sabr qiladi, ikkalasi ham unga yaxshilik."]],
+k:["Sabr bobi","Sabr mavzusi"],v:["Navbatda","Yo‘lda, tirbandlikda","Kasallikda","Bola tarbiyasida"],
+p:["Agar biror ishim kechiksa, men shikoyat qilish o‘rniga «Inna lillahi» deyman va kutishni o‘zimga ibodat deb bilaman.","Agar farzandim gapimni tinglamasa, men ovozimni ko‘tarmasdan 10 gacha sanayman."],r:["gazab","shikoyat"]},
+{id:"sidq",t:"x",n:"Sidq (rostgo‘ylik)",g:"Til",d:"So‘zda, va’dada va niyatda rost bo‘lish. Qiyin bo‘lsa ham haqiqatni aytish, mubolag‘a qilmaslik.",
+s:[["Qur’on, Tavba 119","Allohdan qo‘rqinglar va rostgo‘ylar bilan birga bo‘linglar."],["Hadis (Buxoriy, Muslim)","Rostlik yaxshilikka, yaxshilik jannatga boshlaydi."]],
+k:["Sidq bobi","Rostgo‘ylik mavzusi"],v:["Savdoda","Ishda hisobot berganda","Uyda","Hazilda"],
+p:["Agar xatomni yashirish istagi kelsa, men uni rostini aytaman.","Agar voqeani so‘zlab bersam, men bo‘rttirmasdan qanday bo‘lsa shunday aytaman."],r:["yolgon","vada"]},
+{id:"muroqaba",t:"x",n:"Muroqaba",g:"Qalb",d:"Alloh meni ko‘rib turibdi, degan hushyorlik. Yolg‘iz qolganda ham odamlar orasidagidek bo‘lish.",
+s:[["Hadis (Muslim, Jibril hadisi)","Ehson: Allohni ko‘rib turgandek ibodat qilishing; sen Uni ko‘rmasang ham, U seni ko‘rib turadi."],["Qur’on, Hadid 4","Qayerda bo‘lsangiz ham U siz bilan birga."]],
+k:["Muroqaba bobi","Muroqaba va muhosaba"],v:["Yolg‘iz qolganda","Internetda","Hech kim ko‘rmayotgan ishda"],
+p:["Agar telefonda yolg‘iz qolsam, men ochishdan oldin «Alloh ko‘rib turibdi» deb eslayman.","Agar hech kim tekshirmaydigan ishni qilsam, men uni tekshiriladigandek puxta qilaman."],r:["kozgunoh","taqvo"]},
+{id:"taqvo",t:"x",n:"Taqvo",g:"Qalb",d:"Alloh norozi bo‘ladigan narsadan saqlanish, shubhali ishlardan ehtiyot bo‘lish.",
+s:[["Qur’on, Taloq 2–3","Kim Allohdan qo‘rqsa, U unga chiqish yo‘lini qiladi va o‘ylamagan joyidan rizq beradi."],["Hadis (Buxoriy, Muslim)","Halol ochiq, harom ochiq, ularning orasida shubhali ishlar bor."]],
+k:["Taqvo bobi","Taqvo mavzusi"],v:["Pul masalasida","Ishda","Ovqat va xaridda"],
+p:["Agar biror daromad shubhali tuyulsa, men undan voz kechaman yoki bilgan odamdan so‘rayman."],r:["muroqaba","omonat"]},
+{id:"tavakkul",t:"x",n:"Tavakkul",g:"Qalb",d:"Sababni qilib, natijani Allohga topshirish. Tashvishga berilmaslik.",
+s:[["Qur’on, Taloq 3","Kim Allohga tavakkul qilsa, U unga kifoya."],["Hadis (Termiziy)","Tuyangni bog‘la, keyin tavakkul qil."]],
+k:["Yaqin va tavakkul bobi","Tavakkul mavzusi"],v:["Imtihon, ish suhbati oldidan","Rizq tashvishida","Kasallikda"],
+p:["Agar kelajak tashvishi bosib kelsa, men qo‘limdan keladigan bitta ishni yozaman, qolganini Allohga topshiraman."],r:["shikoyat"]},
+{id:"shukr",t:"x",n:"Shukr",g:"Qalb",d:"Ne’matni ko‘rish, uni tilda va amalda e’tirof etish, ne’matni Alloh rozi bo‘ladigan joyga sarflash.",
+s:[["Qur’on, Ibrohim 7","Agar shukr qilsangiz, albatta ziyoda qilaman."],["Hadis (Muslim)","O‘zingizdan pastdagilarga qarang, yuqoridagilarga qaramang; shunda Allohning ne’matini kam sanamaysiz."]],
+k:["Shukr bobi","Shukr mavzusi"],v:["Ovqatda","Kechki muhosabada","Boshqalar bilan solishtirganda"],
+p:["Agar o‘zimni boshqalar bilan solishtira boshlasam, men to‘xtab, menga berilgan uchta ne’matni sanayman."],r:["hasad","shikoyat","qanoat"]},
+{id:"hilm",t:"x",n:"Hilm (yumshoqlik)",g:"Munosabat",d:"G‘azab paytida o‘zini tutish, qo‘pollikka qo‘pollik bilan javob bermaslik, shoshilmaslik.",
+s:[["Hadis (Muslim)","Sendagi ikki xislatni Alloh yaxshi ko‘radi: hilm va shoshilmaslik."],["Hadis (Muslim)","Yumshoqlik qaysi narsada bo‘lsa, uni ziynatlaydi."]],
+k:["Hilm va yumshoqlik bobi","Hilm mavzusi"],v:["Oilada","Ishda bahsda","Mijoz bilan"],
+p:["Agar kimdir menga qo‘pol gapirsa, men javob berishdan oldin bir nafas olaman va ovozimni pasaytiraman."],r:["gazab","afv"]},
+{id:"afv",t:"x",n:"Afv (kechirimlilik)",g:"Munosabat",d:"O‘ziga qilingan yomonlikni kechirish, qasos olish imkoni bo‘lsa ham kechira olish.",
+s:[["Qur’on, Oli Imron 134","G‘azabini yutuvchi va odamlarni afv qiluvchilar. Alloh yaxshilik qiluvchilarni sevadi."],["Qur’on, Nur 22","Kechirsinlar, o‘tsinlar. Alloh sizni kechirishini istamaysizmi?"]],
+k:["Afv bobi","Kechirimlilik mavzusi"],v:["Qarindoshlar orasida","Do‘stlar bilan","Ishda"],
+p:["Agar eski xafagarchilik yodimga tushsa, men u odam haqqiga duo qilaman."],r:["adovat","gazab"]},
+{id:"tavozu",t:"x",n:"Tavozu’ (kamtarlik)",g:"Qalb",d:"O‘zini boshqalardan ustun sanamaslik, haqni kimdan kelsa ham qabul qilish, xizmatdan or qilmaslik.",
+s:[["Hadis (Muslim)","Kim Alloh uchun kamtar bo‘lsa, Alloh uni ko‘taradi."],["Qur’on, Furqon 63","Rahmonning bandalari yerda kamtarlik bilan yuradilar."]],
+k:["Tavozu’ bobi","Kamtarlik mavzusi"],v:["Bahsda","Lavozimda","Uy ishlarida"],
+p:["Agar bahsda boshqa odam haq bo‘lsa, men «Siz haqsiz» deb ochiq aytaman.","Agar uyda ish bo‘lsa, men kimnidir kutmasdan o‘zim qilaman."],r:["kibr","ujb"]},
+{id:"haya",t:"x",n:"Hayo",g:"Nafs",d:"Uyat bo‘ladigan ishdan tiyilish; Allohdan va odamlardan hayo qilish. Hayo iymonning bir bo‘lagi.",
+s:[["Hadis (Buxoriy, Muslim)","Hayo iymondandir."],["Hadis (Buxoriy)","Hayo faqat yaxshilik keltiradi."]],
+k:["Hayo bobi","Hayo mavzusi"],v:["Internetda","Kiyinishda","Gap-so‘zda"],
+p:["Agar uyat gaplar boshlansa, men qo‘shilmayman va o‘rnimdan turaman."],r:["kozgunoh","muroqaba"]},
+{id:"saxovat",t:"x",n:"Saxovat",g:"Munosabat",d:"Moldan, vaqtdan va bilimdan beminnat ulashish. Oz bo‘lsa ham doimiy berish.",
+s:[["Hadis (Muslim)","Sadaqa molni kamaytirmaydi."],["Qur’on, Baqara 261","Alloh yo‘lida sarflanganning misoli yetti boshoq chiqargan donga o‘xshaydi."]],
+k:["Saxovat va infoq bobi","Saxovat mavzusi"],v:["Muhtoj ko‘rganda","Oylik olganda","Mehmon kelganda"],
+p:["Agar oylik olsam, men birinchi bo‘lib oz bo‘lsa ham sadaqani ajrataman."],r:["baxillik"]},
+{id:"qanoat",t:"x",n:"Qanoat",g:"Nafs",d:"Borga rozi bo‘lish, ko‘pga hirs qo‘ymaslik. Boylik nafs boyligida.",
+s:[["Hadis (Buxoriy, Muslim)","Boylik mol ko‘pligida emas, balki nafs boyligidadir."],["Hadis (Muslim)","Musulmon bo‘lib, yetarlicha rizq berilib, Alloh bergan narsaga qanoat qildirilgan kishi najot topdi."]],
+k:["Qanoat bobi","Qanoat mavzusi"],v:["Xarid qilganda","Ijtimoiy tarmoqda","Maosh haqida o‘ylaganda"],
+p:["Agar biror narsani darrov sotib olgim kelsa, men bir kun kutaman."],r:["hirs","isrof","shukr"]},
+{id:"zuhd",t:"x",n:"Zuhd",g:"Qalb",d:"Dunyoni qo‘lda tutib, qalbga kiritmaslik. Oxiratni ko‘zda tutib yashash.",
+s:[["Qur’on, Hadid 20","Dunyo hayoti o‘yin, ermak, ziynat va mol-farzandda maqtanishdir."],["Hadis (Buxoriy)","Dunyoda g‘arib yoki yo‘lovchidek bo‘l."]],
+k:["Zuhd bobi","Zuhd mavzusi"],v:["Moliyaviy qarorda","Bo‘sh vaqtda"],
+p:["Agar yo‘qotgan narsam uchun qayg‘urib qolsam, men «dunyo o‘tkinchi» deb o‘zimga eslatib, bir ibodat qilaman."],r:["hirs"]},
+{id:"omonat",t:"x",n:"Omonatdorlik",g:"Munosabat",d:"Ishonib topshirilgan mol, sir, vazifa va vaqtni o‘z o‘rnida ado etish.",
+s:[["Qur’on, Niso 58","Alloh omonatlarni egalariga topshirishga buyuradi."],["Hadis (Buxoriy, Muslim)","Munofiqning belgisi uchta: gapirsa yolg‘on, va’da bersa xilof, omonat berilsa xiyonat qiladi."]],
+k:["Omonatni ado etish bobi","Omonat mavzusi"],v:["Ish vaqtida","Sir aytilganda","Qarz olganda"],
+p:["Agar kimdir menga sir aytsa, men uni hech kimga aytmayman."],r:["nifoq","vada"]},
+{id:"adl",t:"x",n:"Adolat",g:"Munosabat",d:"Hukmda, so‘zda va muomalada adolatli bo‘lish, yoqtirmagan odamga ham haqsizlik qilmaslik.",
+s:[["Qur’on, Moida 8","Biror qavmga adovat sizni adolatsizlikka undamasin. Adolat qiling, u taqvoga yaqinroq."]],
+k:["Adolat bobi","Adolat mavzusi"],v:["Farzandlar orasida","Ishda baholashda","Nizoda"],
+p:["Agar ikki tomon nizosini eshitsam, men ikkalasini ham tinglamasdan hukm chiqarmayman."],r:["zulm"]},
+{id:"rahm",t:"x",n:"Rahm-shafqat",g:"Munosabat",d:"Kichiklarga, zaiflarga, hayvonlarga mehr ko‘rsatish.",
+s:[["Hadis (Buxoriy, Muslim)","Rahm qilmaganga rahm qilinmaydi."],["Hadis (Termiziy)","Yerdagilarga rahm qilinglar, osmondagi zot sizga rahm qiladi."]],
+k:["Zaiflarga mehribonlik bobi","Rahm mavzusi"],v:["Bolalar bilan","Keksalar bilan","Ko‘chada"],
+p:["Agar uyga charchab kelsam, men bolalarim bilan avval kulib salomlashaman."],r:["zulm","gazab"]},
+{id:"husnixulq",t:"x",n:"Husni xulq",g:"Munosabat",d:"Ochiq yuz, shirin so‘z, odamlarga ozor bermaslik va yaxshilikni yoyish.",
+s:[["Hadis (Termiziy, Abu Dovud)","Mo‘minlarning iymoni eng komili xulqi eng go‘zal bo‘lganidir."],["Hadis (Muslim)","Birodaringni ochiq yuz bilan qarshi olishing ham yaxshilikdir."]],
+k:["Husni xulq bobi","Go‘zal xulq mavzusi"],v:["Salomlashishda","Ishda","Uyda"],
+p:["Agar tanish odamni ko‘rsam, men birinchi bo‘lib tabassum bilan salom beraman."],r:["gazab","kibr"]},
+{id:"valid",t:"x",n:"Ota-onaga yaxshilik",g:"Munosabat",d:"Ota-onaga hurmat, xizmat, ularga ovoz ko‘tarmaslik, «uf» ham demaslik.",
+s:[["Qur’on, Isro 23–24","Ularga «uf» dema, ularni jerkima, ularga yaxshi so‘z ayt."],["Hadis (Buxoriy, Muslim)","Eng yaxshi amal: vaqtida o‘qilgan namoz, so‘ng ota-onaga yaxshilik."]],
+k:["Ota-onaga yaxshilik bobi","Ota-ona haqqi"],v:["Telefon qilganda","Bahsda","Ularni ziyorat qilganda"],
+p:["Agar onam bir gapni qayta-qayta aytsa, men zerikkanimni bildirmasdan javob beraman.","Agar hafta o‘tsa, men ota-onamga albatta qo‘ng‘iroq qilaman."],r:["silai","kibr"]},
+{id:"silai",t:"x",n:"Silai rahm",g:"Munosabat",d:"Qarindoshlar bilan aloqani uzmaslik, aloqani uzganga ham bog‘lanish.",
+s:[["Hadis (Buxoriy, Muslim)","Kim rizqi keng va umri uzun bo‘lishini istasa, qarindoshlik aloqasini bog‘lasin."],["Hadis (Buxoriy)","Haqiqiy bog‘lovchi aloqa uzilganda uni bog‘laydigan kishidir."]],
+k:["Silai rahm bobi","Qarindoshlik haqqi"],v:["Bayramlarda","Xafagarchilikdan keyin"],
+p:["Agar qarindoshim bilan uzoq gaplashmagan bo‘lsam, men birinchi bo‘lib qo‘ng‘iroq qilaman."],r:["adovat","valid"]},
+{id:"qoshni",t:"x",n:"Qo‘shni haqqi",g:"Munosabat",d:"Qo‘shniga ozor bermaslik, holidan xabar olish, ovqat ulashish.",
+s:[["Hadis (Buxoriy, Muslim)","Jabroil menga qo‘shni haqida shunchalik tavsiya qildiki, uni merosxo‘r qilsa kerak, deb o‘yladim."]],
+k:["Qo‘shni haqqi bobi","Qo‘shnichilik"],v:["Uyda","Ta’mirda","Qo‘shni kasal bo‘lganda"],
+p:["Agar uyda maxsus taom pishsa, men qo‘shniga ham ulashaman."],r:["husnixulq"]},
+{id:"vada",t:"x",n:"Va’daga vafo",g:"Til",d:"Bergan so‘zda turish, kelishilgan vaqtga kech qolmaslik, uddalay olmasa oldindan xabar berish.",
+s:[["Qur’on, Isro 34","Ahdga vafo qilinglar, ahddan albatta so‘raladi."]],
+k:["Va’daga vafo bobi","Ahdga vafo"],v:["Uchrashuvda","Ishda muddatda","Bolalarga va’dada"],
+p:["Agar uchrashuvga kech qolishimni bilsam, men oldindan xabar beraman.","Agar bajara olishimga ishonmasam, men va’da bermayman."],r:["nifoq","yolgon"]},
+{id:"tiltiyish",t:"x",n:"Tilni tiyish",g:"Til",d:"Yaxshi gapirish yoki jim turish. Kerakmas gap, bahs va mazahdan saqlanish.",
+s:[["Hadis (Buxoriy, Muslim)","Allohga va oxirat kuniga iymon keltirgan yaxshi gapirsin yoki jim tursin."],["Hadis (Termiziy)","Kishining Islomi go‘zalligidan biri — o‘ziga aloqasiz narsani tark qilishidir."]],
+k:["Tilni saqlash bobi","Til ofatlari"],v:["Davrada","Guruh chatlarda","Bahsda"],
+p:["Agar gapirmoqchi bo‘lsam, men o‘zimdan «Bu foydalimi?» deb so‘rayman."],r:["giybat","behuda","lanat"]},
+{id:"husnizan",t:"x",n:"Husni zan",g:"Qalb",d:"Odamlar haqida yaxshi gumonda bo‘lish, ishini yaxshilikka yo‘yish.",
+s:[["Qur’on, Hujurot 12","Ko‘p gumondan saqlaninglar, chunki ba’zi gumon gunohdir."]],
+k:["Gumondan saqlanish bobi","Husni zan"],v:["Javob kelmaganda","Birov kech qolganda","Mish-mishda"],
+p:["Agar kimdir xabarimga javob bermasa, men unga uchta yaxshi uzr topaman."],r:["suizan","tajassus"]},
+{id:"zikr",t:"x",n:"Zikr",g:"Qalb",d:"Allohni tilda va qalbda doim eslash. Qalblar zikr bilan orom topadi.",
+s:[["Qur’on, Ra’d 28","Ogoh bo‘linglar, qalblar Allohning zikri bilan orom topadi."],["Hadis (Termiziy)","Tiling doim Allohning zikri bilan ho‘l bo‘lsin."]],
+k:["Zikr bobi","Zikr mavzusi"],v:["Yo‘lda","Kutishda","Bezovtalikda"],
+p:["Agar transportda bo‘lsam, men telefon o‘rniga istig‘for yoki tasbeh aytaman."],r:["behuda","vaqt"]},
+{id:"tafakkur",t:"x",n:"Tafakkur",g:"Qalb",d:"Alloh yaratganlari, o‘lim va oxirat haqida o‘ylash; har kuni o‘z holiga nazar solish.",
+s:[["Qur’on, Oli Imron 190–191","Osmonlar va yer yaratilishida aql egalari uchun oyatlar bor; ular tafakkur qiladilar."]],
+k:["Tafakkur bobi","Tafakkur va muhosaba"],v:["Tabiatda","Kechki muhosabada"],
+p:["Agar kun tugasa, men uxlashdan oldin besh daqiqa o‘z holimga nazar solaman."],r:["muroqaba"]},
+{id:"mujohada",t:"x",n:"Mujohada",g:"Nafs",d:"Nafs bilan kurash, yaxshilikka qiyin bo‘lsa ham o‘zini majburlash. Oz bo‘lsa ham doimiy amal.",
+s:[["Qur’on, Ankabut 69","Biz yo‘limizda kurashganlarni albatta yo‘llarimizga hidoyat qilamiz."],["Hadis (Buxoriy, Muslim)","Allohga eng suyukli amal oz bo‘lsa ham doimiy bo‘lganidir."]],
+k:["Mujohada bobi","Nafs tarbiyasi"],v:["Tongda","Charchoqda"],
+p:["Agar bomdodga turish og‘ir bo‘lsa, men kechqurun telefonni yotoqdan uzoqqa qo‘yaman."],r:["dangasa"]},
+{id:"vaqt",t:"x",n:"Vaqt qadri",g:"Nafs",d:"Umrni ne’mat deb bilish, bo‘sh vaqtni foydali ishga sarflash.",
+s:[["Hadis (Buxoriy)","Ikki ne’mat borki, ko‘p odam ularda aldanadi: sog‘lik va bo‘sh vaqt."],["Qur’on, Asr 1–3","Asrga qasamki, inson ziyondadir..."]],
+k:["Yaxshilikka shoshilish bobi","Vaqt va umr"],v:["Telefonda","Dam olish kuni"],
+p:["Agar telefonni bekorga ochsam, men 10 daqiqadan keyin yopib, bitta foydali ishga o‘taman."],r:["behuda","dangasa"]},
+{id:"islah",t:"x",n:"Yarashtirish",g:"Munosabat",d:"Arazlashganlar orasini isloh qilish, nizoni yumshatish.",
+s:[["Qur’on, Hujurot 10","Mo‘minlar birodardir, birodarlaringiz orasini isloh qilinglar."]],
+k:["Odamlar orasini isloh qilish bobi","Isloh mavzusi"],v:["Oilada","Do‘stlar orasida"],
+p:["Agar ikki tanishim arazlashganini bilsam, men ikkalasiga ham bir-biri haqida yaxshi gap yetkazaman."],r:["adovat","namima"]},
+
+// ---------- ILLATLAR ----------
+{id:"riyo",t:"i",n:"Riyo",g:"Qalb",d:"Amalni odamlar ko‘rsin, maqtasin, deb qilish. Kichik shirk deb atalgan.",
+s:[["Qur’on, Mo‘un 4–6","Namozlaridan g‘ofil, riyo qiladigan namozxonlarga voy bo‘lsin."],["Hadis (Ahmad)","Sizlar uchun eng qo‘rqadiganim kichik shirk — riyodir."]],
+k:["Ixlos va riyo bobi","Riyo mavzusi"],v:["Ijtimoiy tarmoqda","Ishda rahbar oldida","Sadaqada","Ibodatda"],
+c:["Maqtovga ehtiyoj","Obro‘ qo‘rquvi","Boshqalar bilan solishtirish"],
+m:["Amalni yashirin qilish","Maqtovni Allohga qaytarish: «Alhamdulillah»","Amal oldidan niyatni yangilash","Odamlar foyda ham zarar ham bera olmasligini o‘ylash"],
+b:["Payqash: kunda bir marta «kim uchun qilyapman?» deb so‘rash","Bitta yaxshilikni hech kimga aytmasdan qilish","Ko‘rsatish istagi kelganda to‘xtab, niyatni yangilash"],
+h:["To‘xta. Ichingda ayt: «Allohim, bu Sen uchun».","Bu ishni ko‘rsatmasang ham qiymati kamaymaydi.","Agar maqtashsa: «Alhamdulillah» de va gapni boshqa mavzuga bur."],
+p:["Agar qilgan yaxshiligimni joylagim kelsa, men joylamayman va «Alloh uchun» deyman.","Agar rahbar yonimda bo‘lsa, men ishni u yo‘qdagidek qilaman."],r:["ixlos","ujb"]},
+{id:"ujb",t:"i",n:"Ujb (o‘ziga mahliyolik)",g:"Qalb",d:"O‘z amali, bilimi yoki fazilatiga mahliyo bo‘lib, uni o‘zidan deb bilish.",
+s:[["Qur’on, Najm 32","O‘zingizni pok sanamang, U taqvodorni yaxshiroq biladi."],["Hadis (Bayhaqiy)","Uch narsa halok qiluvchi: itoat qilinadigan baxillik, ergashiladigan havo va kishining o‘ziga mahliyo bo‘lishi."]],
+k:["Kibr va ujb bobi","Ujb mavzusi"],v:["Muvaffaqiyatdan keyin","Ibodatdan keyin","Maqtov eshitganda"],
+c:["Ne’matni o‘zidan bilish","Kamchiliklarini ko‘rmaslik"],
+m:["Har yutuqda «Bu Allohning fazli» deyish","O‘z kamchiliklarini yozib qo‘yish","Amallar qabul bo‘lishi noma’lumligini eslash"],
+b:["Yutuqdan keyin «Alhamdulillah» deyishni odat qilish","Har kuni bitta kamchilikni payqash","Maqtov eshitganda gapni boshqaga burish"],
+h:["Bu ne’mat Allohdan. «Mashaalloh, la quvvata illa billah» de.","Bugun qabul bo‘lishi noma’lum amalga suyanma."],
+p:["Agar biror ishim yaxshi chiqsa, men darrov «Alhamdulillah» deyman."],r:["kibr","tavozu","riyo"]},
+{id:"kibr",t:"i",n:"Kibr",g:"Qalb",d:"Haqni rad etish va odamlarni past sanash. O‘zini boshqalardan ustun ko‘rish.",
+s:[["Hadis (Muslim)","Qalbida zarra misqolicha kibr bo‘lgan jannatga kirmaydi. Kibr — haqni inkor qilish va odamlarni kamsitish."],["Qur’on, Luqmon 18","Odamlardan yuz o‘girma, yerda kibr bilan yurma."]],
+k:["Kibr va ujb haromligi bobi","Kibr mavzusi"],v:["Bahsda","Kichiklarga munosabatda","Lavozimda","Bilimda"],
+c:["Mol, mansab yoki bilim","Nasab bilan faxrlanish","Xatoni tan olishdan qo‘rqish"],
+m:["Haqni kimdan kelsa ham qabul qilish","Kichiklarga birinchi salom berish","Xizmat ishlarini o‘zi qilish","O‘zining aslini va oxiratini eslash"],
+b:["Bahsda bir marta «Siz haqsiz» deyish","O‘zidan kichikka xizmat qilish","Tanqidni javob qaytarmasdan tinglash"],
+h:["To‘xta. Bu odam Alloh nazdida sendan yaxshiroq bo‘lishi mumkin.","Haq bo‘lsa, qabul qil: «Rost aytdingiz»."],
+p:["Agar kimdir xatomni aytsa, men o‘zimni oqlash o‘rniga «Rahmat, o‘ylab ko‘raman» deyman."],r:["tavozu","ujb"]},
+{id:"hasad",t:"i",n:"Hasad",g:"Qalb",d:"Birovdagi ne’matning yo‘qolishini istash yoki undan iztirob chekish.",
+s:[["Hadis (Muslim)","Bir-biringizga hasad qilmang, bir-biringizdan yuz o‘girmang, Allohning birodar bandalari bo‘ling."],["Qur’on, Niso 54","Yoki ular Alloh o‘z fazlidan bergan narsaga odamlarga hasad qiladilarmi?"]],
+k:["Hasad haromligi bobi","Hasad mavzusi"],v:["Ijtimoiy tarmoqda","Hamkasb yutug‘ida","Qarindoshlar orasida"],
+c:["Solishtirish","Ne’matlarni ko‘rmaslik","Taqdirga norozilik"],
+m:["Hasad qilingan odamga baraka so‘rab duo qilish","O‘zidagi ne’matlarni sanash","Hasadni qo‘zg‘atuvchi sahifalardan uzoqlashish"],
+b:["Hasadni payqab, nomini qo‘yish","U odamga ichida duo qilish: «Allohim, unga baraka ber»","Uni ochiq tabriklash yoki maqtash"],
+h:["Ayt: «Mashaalloh, Allohim, unga baraka ber».","Menga ham berilgan bitta ne’matni esla."],
+p:["Agar birovning yutug‘ini ko‘rib ichim siqilsa, men unga baraka so‘rab duo qilaman."],r:["shukr","qanoat"]},
+{id:"gazab",t:"i",n:"G‘azab (jahl)",g:"Nafs",d:"Nafsga erk berilgan g‘azab: og‘ir gap, qo‘pollik, keyin pushaymon bo‘ladigan ishlar.",
+s:[["Hadis (Buxoriy)","Bir kishi nasihat so‘radi. «G‘azablanma», dedilar va buni bir necha bor takrorladilar."],["Hadis (Buxoriy, Muslim)","Kuchli odam kurashda yenguvchi emas, g‘azab paytida o‘zini tutuvchidir."]],
+k:["G‘azabni tiyish bobi","G‘azab mavzusi"],v:["Oilada","Rulda","Ishda tanqid paytida","Bolalar bilan"],
+c:["Charchoq va ochlik","Hurmat qilinmaganlik hissi","Shoshilish"],
+m:["«A’uzu billahi minash-shaytonir rojiym» deyish","Turgan bo‘lsa o‘tirish, o‘tirgan bo‘lsa yotish","Jim bo‘lish","Tahorat olish"],
+b:["Jahl kelganini payqash va nomini aytish: «jahlim chiqyapti»","Javobdan oldin to‘xtab, uch nafas olish","Joyni o‘zgartirish yoki tahorat olish","Keyin xotirjam holda gapni davom ettirish"],
+h:["Hozir gapirma. «A’uzu billah» de.","Tursang o‘tir, o‘tirsang orqaga suyan. Uch nafas ol.","Kerak bo‘lsa xonadan chiq: «Keyinroq gaplashaylik»."],
+p:["Agar jahlim chiqsa, men javob berishdan oldin «A’uzu billah» deb, uch nafas olaman.","Agar bahs qizisa, men «Keyinroq gaplashaylik» deb chiqib ketaman."],r:["hilm","sabr","afv"]},
+{id:"giybat",t:"i",n:"G‘iybat",g:"Til",d:"Birodaringni u yo‘qligida u yoqtirmaydigan narsa bilan eslash, gap rost bo‘lsa ham.",
+s:[["Qur’on, Hujurot 12","Bir-biringizni g‘iybat qilmang. Birortangiz o‘lgan birodarining go‘shtini yeyishni yaxshi ko‘radimi?"],["Hadis (Muslim)","G‘iybat — birodaringni u yoqtirmaydigan narsa bilan eslashingdir."]],
+k:["G‘iybat haromligi bobi","Til ofatlari: g‘iybat"],v:["Davrada","Ishda tushlikda","Guruh chatlarda","Telefonda"],
+c:["Davraga qo‘shilish istagi","O‘sha odamdan ranjish","Zerikish"],
+m:["Gapni boshqa mavzuga burish","G‘iybat qilinganni himoya qilish yoki yaxshi tomonini aytish","Davradan chiqib ketish","G‘iybat qilingan odamga duo va istig‘for"],
+b:["G‘iybat boshlanganini payqash","O‘zi gapga qo‘shilmaslik","Mavzuni o‘zgartirish","O‘sha odamning yaxshi tomonini aytish"],
+h:["Qo‘shilma. Tayyor gap: «Keling, boshqa narsa haqida gaplashaylik».","Yoki: «U bu yerda yo‘q, o‘zi bilan gaplashsak yaxshi».","Ichingda u odamga duo qil."],
+p:["Agar davrada birovning ortidan gap boshlansa, men qo‘shilmayman va mavzuni o‘zgartiraman.","Agar chatda g‘iybat bo‘lsa, men javob yozmayman."],r:["tiltiyish","namima","husnizan"]},
+{id:"namima",t:"i",n:"Chaqimchilik (namima)",g:"Til",d:"Odamlar orasini buzish uchun gap tashish.",
+s:[["Hadis (Buxoriy, Muslim)","Chaqimchi jannatga kirmaydi."],["Qur’on, Qalam 10–11","Ko‘p qasam ichuvchi, gap tashuvchi har bir pastkashga itoat qilma."]],
+k:["Chaqimchilik haromligi bobi","Til ofatlari: namima"],v:["Ishda","Qarindoshlar orasida"],
+c:["Yaqinlik ko‘rsatish istagi","Adovat"],
+m:["Eshitgan gapni yetkazmaslik","Gap tashuvchini to‘xtatish","Yarashtiruvchi gapni yetkazish"],
+b:["«Buni yetkazish shartmi?» deb so‘rash","Eshitgan salbiy gapni yetkazmaslik","Faqat yaxshi gaplarni yetkazish"],
+h:["To‘xta. Bu gap kimga foyda beradi?","Yetkazma. Yetkazsang, faqat yaxshi gapni yetkaz."],
+p:["Agar birov haqida salbiy gap eshitsam, men uni o‘sha odamga yetkazmayman."],r:["giybat","islah"]},
+{id:"yolgon",t:"i",n:"Yolg‘on",g:"Til",d:"Haqiqatga zid gapirish, hazilda ham, bolaga ham. Munofiqlik belgilaridan.",
+s:[["Hadis (Buxoriy, Muslim)","Yolg‘on fujurga, fujur do‘zaxga boshlaydi."],["Hadis (Abu Dovud)","Odamlarni kuldirish uchun yolg‘on gapiradiganga voy bo‘lsin."]],
+k:["Yolg‘on haromligi bobi","Til ofatlari: yolg‘on"],v:["Ishda bahona qilganda","Savdoda","Hazilda","Bolalarga"],
+c:["Jazodan qo‘rqish","Yaxshi ko‘rinish istagi","Odat"],
+m:["Qisqa va rost javob berish","Xatoni oldindan tan olish","Bahona o‘rniga uzr so‘rash"],
+b:["O‘zidagi «kichik yolg‘on»larni payqash","Bahona o‘rniga ochiq uzr so‘rash","Hazilda ham rost gapirish"],
+h:["Rostini ayt, qisqa ayt.","«Kechirasiz, mening xatom» — bu kifoya."],
+p:["Agar kech qolsam, men bahona o‘ylamasdan rost sababini aytaman."],r:["sidq","nifoq"]},
+{id:"suizan",t:"i",n:"Su’izan (yomon gumon)",g:"Qalb",d:"Dalilsiz odamlar haqida yomon xulosa chiqarish.",
+s:[["Qur’on, Hujurot 12","Ko‘p gumondan saqlaninglar, ba’zi gumon gunohdir."],["Hadis (Buxoriy, Muslim)","Gumondan saqlaninglar, gumon eng yolg‘on gapdir."]],
+k:["Gumondan saqlanish bobi","Su’izan"],v:["Javob kelmaganda","Hamkasblar orasida","Oilada"],
+c:["Avvalgi ranjish","Ishonchsizlik","Charchoq"],
+m:["Yaxshi uzr qidirish","Aniqlashtirib so‘rash","Gumonni gapga aylantirmaslik"],
+b:["Gumonni payqash","Unga ikkita yaxshi izoh topish","Kerak bo‘lsa, odobi bilan so‘rash"],
+h:["Bu gumonmi yoki aniq bilasanmi?","Uning uchun bitta yaxshi uzr top."],
+p:["Agar birovdan yomon gumon qilsam, men unga ikkita yaxshi izoh topaman."],r:["husnizan","tajassus"]},
+{id:"tajassus",t:"i",n:"Tajassus (josuslik)",g:"Qalb",d:"Odamlarning yashirin aybini qidirish, telefoniga, xatlariga qarash.",
+s:[["Qur’on, Hujurot 12","Josuslik qilmanglar."],["Hadis (Abu Dovud)","Kim musulmonning aybini yashirsa, Alloh uning aybini yashiradi."]],
+k:["Ayblarni yashirish bobi","Tajassus"],v:["Oilada","Ijtimoiy tarmoqda","Ishda"],
+c:["Qiziquvchanlik","Ishonchsizlik"],
+m:["O‘ziga aloqasiz narsani tark qilish","Ayb ko‘rsa yashirish","O‘z aybi bilan mashg‘ul bo‘lish"],
+b:["Qiziquvchanlikni payqash","Aloqasiz narsaga qaramaslik","Ko‘rgan aybni yashirish"],
+h:["Bu menga aloqadormi? Yo‘q bo‘lsa, qo‘y.","Birovning aybini yashirsang, Alloh senikini yashiradi."],
+p:["Agar birovning telefoni yoki xatiga ko‘zim tushsa, men darrov nigohimni olaman."],r:["suizan","husnizan"]},
+{id:"masxara",t:"i",n:"Masxara va kamsitish",g:"Til",d:"Odamlar ustidan kulish, laqab qo‘yish, ayblash.",
+s:[["Qur’on, Hujurot 11","Bir qavm boshqa qavmni masxara qilmasin, balki ular ulardan yaxshiroqdir. Bir-biringizni yomon laqablar bilan chaqirmang."]],
+k:["Kamsitish haromligi bobi","Til ofatlari: masxara"],v:["Do‘stlar davrasida","Ijtimoiy tarmoqda","Maktab yoki ishda"],
+c:["Davrani kuldirish istagi","Kibr"],
+m:["Odamni emas, vaziyatni hazil qilish","Masxara qilinganni himoya qilish"],
+b:["O‘z hazillarini kuzatish","Birovning nuqsoniga hazil qilmaslik","Masxaraga kulib qo‘shilmaslik"],
+h:["Bu hazil u odamni ranjitadimi? Ranjitsa, aytma.","Kulishga qo‘shilma, gapni boshqaga bur."],
+p:["Agar kimdir birovni masxara qilsa, men kulmayman."],r:["kibr","tiltiyish"]},
+{id:"lanat",t:"i",n:"So‘kish va la’nat",g:"Til",d:"Haqorat, so‘kinish, la’nat va qarg‘ash.",
+s:[["Hadis (Termiziy)","Mo‘min ta’na qiluvchi, la’natlovchi, fahsh va behayo gapiruvchi bo‘lmaydi."],["Hadis (Buxoriy, Muslim)","Musulmonni so‘kish fisqdir."]],
+k:["La’natdan qaytarish bobi","Til ofatlari: so‘kish"],v:["Rulda","O‘yinda","Jahl paytida","Bolalarga"],
+c:["G‘azab","Odat bo‘lib qolgan so‘zlar","Muhit"],
+m:["So‘kish o‘rniga zikr so‘zini odat qilish","Jahl illatini birga davolash"],
+b:["Qaysi vaziyatda so‘kinishini payqash","O‘rnini bosuvchi so‘z tanlash («Astag‘firulloh»)","Bolalarga hech qachon qarg‘amaslik"],
+h:["«Astag‘firulloh» de.","Gapirmasdan uch nafas ol."],
+p:["Agar rulda jahlim chiqsa, men so‘kish o‘rniga «Astag‘firulloh» deyman."],r:["gazab","tiltiyish"]},
+{id:"baxillik",t:"i",n:"Baxillik",g:"Nafs",d:"Vojib haqlarni bermaslik, berishga qo‘li bormaslik.",
+s:[["Qur’on, Oli Imron 180","Alloh fazlidan bergan narsada baxillik qilganlar buni o‘zlari uchun yaxshi deb o‘ylamasinlar."],["Hadis (Muslim)","Baxillikdan saqlaninglar, u sizdan oldingilarni halok qilgan."]],
+k:["Baxillik bobi","Baxillik mavzusi"],v:["Muhtoj so‘raganda","Oilaga sarflashda","Mehmondorchilikda"],
+c:["Kambag‘allikdan qo‘rqish","Molga muhabbat"],
+m:["Oz bo‘lsa ham doimiy sadaqa","Molning Allohdan ekanini eslash","Berishni rejalashtirish"],
+b:["Har kuni oz bo‘lsa ham berish","Oylikdan sadaqani avval ajratish","Yaxshi ko‘rgan narsasidan berish"],
+h:["Sadaqa molni kamaytirmaydi. Oz bo‘lsa ham ber.","Hozir berishga qo‘ling bormasa, niyat qil va bugun beraman de."],
+p:["Agar muhtoj odamni ko‘rsam, men oz bo‘lsa ham beraman."],r:["saxovat","hirs"]},
+{id:"isrof",t:"i",n:"Isrof",g:"Nafs",d:"Mol, ovqat, suv va vaqtni keragidan ortiq sarflash.",
+s:[["Qur’on, A’rof 31","Yenglar, ichinglar, isrof qilmanglar. Alloh isrofchilarni sevmaydi."],["Qur’on, Isro 27","Isrofchilar shaytonlarning birodarlaridir."]],
+k:["Isrofdan qaytarish bobi","Isrof"],v:["To‘ylarda","Xaridda","Ovqatda","Tahoratda"],
+c:["Ko‘z-ko‘z qilish","Rejasizlik","Odat"],
+m:["Xariddan oldin ro‘yxat","Ortgan ovqatni ulashish","Kerakligini so‘rash"],
+b:["Isrof bo‘lgan joylarni payqash","Bir sohada (masalan, ovqat) cheklash","Tejalganini sadaqaga berish"],
+h:["Bu menga rostdan kerakmi?","Bir kun kut, keyin qaror qil."],
+p:["Agar rejasiz narsa olgim kelsa, men uni ertaga olaman."],r:["qanoat","hirs"]},
+{id:"hirs",t:"i",n:"Dunyo hirsi",g:"Qalb",d:"Mol-dunyoga, mansabga haddan ortiq bog‘lanish; ko‘pga to‘ymaslik.",
+s:[["Hadis (Buxoriy, Muslim)","Odam bolasining ikki vodiy oltini bo‘lsa, uchinchisini istaydi."],["Qur’on, Takosur 1–2","Ko‘paytirish sizlarni mashg‘ul qildi, qabrlarni ziyorat qilguningizcha."]],
+k:["Zuhd va dunyo bobi","Dunyo muhabbati"],v:["Ishda","Xaridda","Ijtimoiy tarmoqda"],
+c:["Solishtirish","Kelajak qo‘rquvi","O‘limni unutish"],
+m:["O‘limni eslash","Pastdagilarga qarash","Qanoatni o‘rganish"],
+b:["Hirsni qo‘zg‘atuvchi narsalarni payqash","Bir sahifa yoki do‘kondan uzoqlashish","Har kuni bitta ne’mat uchun shukr"],
+h:["Bularning bari qoladi, sen ketasan. Nima olib ketasan?","Hozir bitta ne’matingni esla."],
+p:["Agar reklamaga uzoq tikilsam, men uni yopib, bitta shukr aytaman."],r:["qanoat","zuhd","isrof"]},
+{id:"adovat",t:"i",n:"Kek va arazlashish",g:"Munosabat",d:"Qalbda adovat saqlash, birodar bilan uch kundan ortiq gaplashmaslik.",
+s:[["Hadis (Buxoriy, Muslim)","Musulmonga birodaridan uch kundan ortiq arazlashib yurishi halol emas. Ularning yaxshisi birinchi salom berganidir."]],
+k:["Arazlashish haromligi bobi","Kek va adovat"],v:["Qarindoshlar","Qo‘shnilar","Hamkasblar"],
+c:["Ranjish","Or-nomus","O‘z haqligiga ishonch"],
+m:["Birinchi salom berish","U odamga duo qilish","Kichik sovg‘a"],
+b:["Kim bilan kek borligini yozish","Unga duo qilish","Birinchi salom yoki xabar"],
+h:["Uning uchun duo qil: «Allohim, uni va meni kechir».","Birinchi salom bergan yaxshiroq."],
+p:["Agar arazlashgan odamimni uchratsam, men birinchi salom beraman."],r:["afv","silai","islah"]},
+{id:"zulm",t:"i",n:"Zulm",g:"Munosabat",d:"Birovning haqqini yeyish, ozor berish, kuchsizni ezish.",
+s:[["Hadis (Buxoriy, Muslim)","Zulm qiyomat kuni zulmatlardir."],["Hadis (Muslim, qudsiy)","Ey bandalarim, Men zulmni O‘zimga harom qildim, uni sizlarning orangizda ham harom qildim."]],
+k:["Zulmni harom qilish bobi","Zulm"],v:["Ishda qo‘l ostidagilarga","Oilada","Qarzda"],
+c:["Kuch va mansab","G‘azab","Hirs"],
+m:["Haqni qaytarish va halollashish","Kuchsizning o‘rniga o‘zini qo‘yish"],
+b:["Kimning haqqi borligini yozish","Bittasini qaytarish yoki halollashish","Qo‘l ostidagilarga muomalani kuzatish"],
+h:["O‘zingni uning o‘rniga qo‘y.","Uning haqqini hozir ber."],
+p:["Agar birovdan qarzim bo‘lsa, men muddatidan kechiktirmayman."],r:["adl","rahm"]},
+{id:"nifoq",t:"i",n:"Ikkiyuzlamachilik",g:"Til",d:"Birovning yuziga bir xil, ortidan boshqacha gapirish; va’dada turmaslik.",
+s:[["Hadis (Buxoriy, Muslim)","Odamlarning eng yomonlaridan biri ikki yuzlidir: bularga bir yuz bilan, ularga boshqa yuz bilan keladi."]],
+k:["Ikki yuzlamachilik bobi","Nifoq alomatlari"],v:["Ishda","Qarindoshlar orasida"],
+c:["Hammaga yoqish istagi","Qo‘rquv"],
+m:["Ortidan ham yuziga aytadigan gapni gapirish","Ochiq, odobli fikr bildirish"],
+b:["Ikki xil gapirganini payqash","Ortidan gapirmaslik","Fikrini odob bilan yuziga aytish"],
+h:["Buni uning yuziga ham ayta olamanmi?"],
+p:["Agar birov haqida fikrim bo‘lsa, men uni ortidan emas, odob bilan yuziga aytaman."],r:["giybat","sidq","vada"]},
+{id:"kozgunoh",t:"i",n:"Nazarni saqlamaslik",g:"Nafs",d:"Harom narsalarga qarash, ayniqsa internetda va ko‘chada.",
+s:[["Qur’on, Nur 30–31","Mo‘minlarga ayt, ko‘zlarini tiysinlar va farjlarini saqlasinlar."]],
+k:["Nazarni tiyish bobi","Ko‘z ofatlari"],v:["Internetda","Ko‘chada","Kechasi yolg‘iz"],
+c:["Yolg‘izlik va zerikish","Kechasi telefon","Charchoq"],
+m:["Nigohni darrov olish","Telefonni yotoqdan uzoqda saqlash","Muroqaba: Alloh ko‘rib turibdi"],
+b:["Qaysi vaqt va joyda yuz berishini payqash","O‘sha vaqtga to‘siq qo‘yish (filtr, telefonni chiqarib qo‘yish)","Nigohni olish va zikr aytish"],
+h:["Nigohingni ol. Alloh ko‘rib turibdi.","Telefonni qo‘y, o‘rningdan tur, tahorat ol."],
+p:["Agar kechasi yolg‘iz qolsam, men telefonni boshqa xonada qoldiraman."],r:["haya","muroqaba"]},
+{id:"behuda",t:"i",n:"Behuda gap va mashg‘ulot",g:"Nafs",d:"Foydasiz gap, cheksiz lenta va o‘yinlar bilan umrni o‘tkazish.",
+s:[["Qur’on, Mu’minun 3","Ular behuda narsalardan yuz o‘giruvchilardir."],["Hadis (Termiziy)","Kishining Islomi go‘zalligidan biri o‘ziga aloqasiz narsani tark qilishidir."]],
+k:["Behudadan saqlanish bobi","Til va vaqt ofatlari"],v:["Telefonda","Davrada","Bo‘sh vaqtda"],
+c:["Zerikish","Charchoq","Odat"],
+m:["Vaqtni oldindan rejalash","Telefonda vaqt chegarasi","Zikr bilan almashtirish"],
+b:["Qayerda ko‘p vaqt ketishini payqash","Bitta ilovaga chegara qo‘yish","O‘rniga bitta foydali ish tanlash"],
+h:["Bu menga foydalimi? Bo‘lmasa, yop.","10 daqiqa bo‘ldi. Endi bitta foydali ishga o‘t."],
+p:["Agar lentani bekorga aylantirsam, men 10 daqiqada yopaman."],r:["vaqt","tiltiyish","zikr"]},
+{id:"dangasa",t:"i",n:"Dangasalik",g:"Nafs",d:"Ibodat va vazifalarni kechiktirish, qiyinidan qochish.",
+s:[["Hadis (Buxoriy)","Allohim, ojizlikdan va dangasalikdan Senga panoh tilayman."],["Hadis (Muslim)","Senga foyda beradigan narsaga harakat qil, Allohdan yordam so‘ra va ojiz bo‘lma."]],
+k:["Mujohada bobi","Kasallik va g‘aflat"],v:["Tongda","Ishda","O‘qishda"],
+c:["Kech yotish","Maqsad aniq emasligi","Ishni juda katta ko‘rish"],
+m:["Ishni kichik qadamlarga bo‘lish","Erta yotish","Dangasalikdan panoh so‘rab duo"],
+b:["Qaysi ishni ko‘p kechiktirishini payqash","Uni 5 daqiqalik qadamga bo‘lish","Har kuni o‘sha qadamni qilish"],
+h:["Faqat 5 daqiqa. Bismillah, boshla.","Ayt: «Allohim, ojizlik va dangasalikdan panoh beraman»."],
+p:["Agar biror ishni kechiktirmoqchi bo‘lsam, men uni faqat 5 daqiqaga boshlab ko‘raman."],r:["mujohada","vaqt"]},
+{id:"shikoyat",t:"i",n:"Norozilik va shikoyat",g:"Qalb",d:"Taqdirga norozilik, odamlarga doim noliyverish.",
+s:[["Qur’on, Baqara 155–156","Sabrlilarga xushxabar ber: musibat yetganda «Biz Allohnikimiz va Unga qaytuvchimiz» deydilar."],["Qur’on, Yusuf 86","Men g‘am-alamimni faqat Allohga shikoyat qilaman."]],
+k:["Sabr bobi","Rizo va shikoyat"],v:["Ishda","Oilada","Ob-havo, narx-navo haqida"],
+c:["Ne’matni ko‘rmaslik","Charchoq","Muhit"],
+m:["Shikoyatni Allohga duo qilib aytish","Har shikoyat o‘rniga bitta shukr"],
+b:["Kun davomida shikoyatlarini payqash","Har shikoyatdan keyin bitta ne’matni aytish","Shikoyatni duoga aylantirish"],
+h:["Buni odamga emas, Allohga ayt.","Bitta ne’matni esla va «Alhamdulillah» de."],
+p:["Agar narx-navodan nolishni boshlasam, men to‘xtab bitta ne’mat uchun shukr qilaman."],r:["shukr","sabr","tavakkul"]}
+];
+
+</script>
+<script>
+{
+const KEY="rt.v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const OY=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
+const dkey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const human=k=>{const [y,m,d]=k.split("-").map(Number);return d+"-"+OY[m-1]};
+const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const GEN_STEPS=["Vaziyatni payqash","Qarorni bir marta amalga oshirish","Qarorni odatga aylantirish"];
+const GEN_NOW=["To‘xta. Bir nafas ol.","Qaroringni esla va «Bismillah» de."];
+const WHY=[["unut","Unutib qo‘ydim","Qarorni ertalab aniq vaziyatga bog‘la va «oldindan eslatma» qo‘sh."],
+["jahl","His-hayajon ustun keldi","Keyingi safar birinchi qadamni kichraytir: faqat to‘xtab, uch nafas ol."],
+["davra","Davra bosimi","Oldindan bitta tayyor gap o‘ylab qo‘y, uni yodlab ol."],
+["charchoq","Charchoq yoki ochlik","Charchagan kunlarda qarorni yengillashtir va o‘zingga mehribon bo‘l."],
+["shosh","Shoshildim","Vaziyatdan oldin bir daqiqa ajrat: qarorni o‘qib, niyat qil."],
+["katta","Qaror juda katta ekan","Qarorni kichikroq qadamga bo‘l. «Yo‘lim»da oldingi bosqichga qaytish mumkin."],
+["boshqa","Boshqa sabab",""]];
+let S={works:[],days:{}};
+const load=()=>{try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.works)S=o}}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const day=k=>{k=k||dkey();return S.days[k]||(S.days[k]={niyat:null,muh:{},shukr:"",moments:[]})};
+const work=id=>S.works.find(w=>w.c===id);
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",2600)};
+const steps=c=>c.b||GEN_STEPS;
+
+const ARCH=`<svg viewBox="0 0 240 300" role="img" aria-label="Ravoq ichida osilgan chiroq">
+<path d="M20 300V150Q20 52 120 12Q220 52 220 150V300Z" fill="#0a3a2f"/>
+<path d="M42 300V156Q42 76 120 40Q198 76 198 156V300Z" fill="#0d4537"/>
+<path d="M42 300V156Q42 76 120 40Q198 76 198 156V300" fill="none" stroke="#d9a43a" stroke-width="3"/>
+<path d="M20 300V150Q20 52 120 12Q220 52 220 150V300" fill="none" stroke="#d9a43a" stroke-opacity=".45" stroke-width="2"/>
+<circle cx="78" cy="110" r="2" fill="#f3efe2"/><circle cx="164" cy="96" r="1.6" fill="#f3efe2"/><circle cx="150" cy="150" r="1.4" fill="#f3efe2"/>
+<path d="M166 70a16 16 0 1 0 8 26a13 13 0 1 1-8-26z" fill="#f3efe2" opacity=".9"/>
+<line x1="120" y1="40" x2="120" y2="138" stroke="#d9a43a" stroke-width="1.5"/>
+<ellipse cx="120" cy="232" rx="70" ry="10" fill="#082e25"/>
+<path d="M108 138h24l6 10h-36z" fill="#b8862c"/>
+<path d="M102 148h36q10 26 0 52h-36q-10-26 0-52z" fill="#f2c25c"/>
+<path d="M120 148h18q10 26 0 52h-18z" fill="#d9a43a"/>
+<path d="M102 200h36l-6 10h-24z" fill="#b8862c"/>
+<ellipse cx="120" cy="174" rx="9" ry="14" fill="#fff6d6"/>
+</svg>`;
+
+/* ---------- HERO ---------- */
+function hero(v){
+  const d=day();
+  let h="";
+  if(v==="bugun"&&S.works.length){
+    const ids=(d.niyat&&d.niyat.ids.length?d.niyat.ids:S.works.map(w=>w.c)).filter(id=>work(id));
+    h=`<div class="hero"><div><h1>Bugungi qaroring</h1>${ids.map(id=>{const w=work(id);return `<div class="qbox"><b>${esc(byId[id].n)}</b><div class="q">${esc(w.p)}</div></div>`}).join("")}
+    <div class="acts"><button class="now" id="nowBtn">Hozir vaziyat bo‘ldi</button><button data-go="muh">Kechki muhosaba</button></div></div>${ARCH}</div>`;
+  }else if(v==="bugun"){
+    h=`<div class="hero"><div><h1>O‘qiganingni hayotga ko‘chir</h1><p>Kitobdan bitta xulq yoki illatni tanla, undan bitta aniq qaror chiqar: «Agar shunday vaziyat bo‘lsa, men shuni qilaman». Ertalab niyat qil, kechqurun o‘zingni ayblamasdan muhosaba qil.</p>
+    <div class="acts"><button class="now" data-href="#xarita">Xulq yoki illat tanlash</button></div></div>${ARCH}</div>`;
+  }else{
+    const T={xarita:["Xulqlar xaritasi","«Ruhiy tarbiya» va «Riyozus solihiyn» asosida yaxshi xulqlar va illatlar. Bittasini tanlab, ustida ishlashni boshla."],
+      yolim:["Mening yo‘lim","Bu yerda baho ham, ball ham yo‘q. Faqat o‘z so‘zlaring va o‘zingdagi o‘zgarish."],
+      haqida:["Ilova haqida","Tamoyillar, manbalar va ma’lumotlaringni saqlash."]}[v];
+    h=`<div style="margin-top:18px"><h1>${T[0]}</h1><p style="color:#cfe0d9;max-width:62ch">${T[1]}</p></div>`;
+  }
+  $("#heroSlot").innerHTML=h;
+}
+
+/* ---------- BUGUN ---------- */
+function vBugun(){
+  const d=day();
+  if(!S.works.length){
+    const st=["giybat","gazab","ixlos"];
+    return `<section class="band"><div class="wrap"><h2>Qayerdan boshlash mumkin</h2><p class="mut">Ko‘pchilik shu uchtasidan boshlaydi. Bittasini tanlang, keyinroq yana qo‘shish mumkin.</p>
+    <div class="grid">${st.map(tile).join("")}</div>
+    <p class="note" style="margin-top:18px">Maslahat: bir vaqtda 1–2 ta xulq ustida ishlang. Ko‘p narsani birdan boshlash odatda tez to‘xtab qolishga olib keladi.</p></div></section>`;
+  }
+  const ni=d.niyat;
+  let niyat;
+  if(ni&&!ni.edit){
+    niyat=`<p>Niyat qildingiz${ni.t?", soat "+esc(ni.t):""}. Qaror(lar): ${ni.ids.map(i=>"<b>"+esc(byId[i].n)+"</b>").join(", ")}.</p>
+    ${ni.where?`<div class="reply"><b>Oldindan eslatma:</b> ${esc(ni.where)}${ni.when?" ("+esc(ni.when)+")":""}. Shu vaziyatdan oldin qaroringizni bir o‘qib qo‘ying.</div>`:""}
+    <button class="ghost" id="niEdit">Niyatni o‘zgartirish</button>`;
+  }else{
+    const sel=ni?ni.ids:S.works.map(w=>w.c);
+    niyat=`<p class="mut">«Allohim, bugungi kunimni Sening roziliging uchun qil.» Bugun qaysi qaroringizni ko‘zda tutasiz?</p>
+    <div class="row" id="niIds">${S.works.map(w=>`<button class="chip" data-id="${w.c}" aria-pressed="${sel.includes(w.c)}">${esc(byId[w.c].n)}</button>`).join("")}</div>
+    <label for="niWhere">Bugun bu vaziyat qayerda bo‘lishi mumkin? (ixtiyoriy)</label>
+    <input id="niWhere" placeholder="Masalan: tushlikda hamkasblar bilan" value="${esc(ni?.where)}">
+    <label for="niWhen">Taxminiy vaqti (ixtiyoriy)</label>
+    <input id="niWhen" type="time" value="${esc(ni?.when)}" style="max-width:180px">
+    <div class="row" style="margin-top:14px"><button class="pri" id="niSave">Niyat qildim</button></div>`;
+  }
+  const mom=d.moments.length?d.moments.map(m=>`<div class="entry"><h4>${esc(m.t)} · ${esc(byId[m.c]?.n)}</h4>${m.note?`<div>${esc(m.note)}</div>`:`<div class="mut small">Vaziyat bo‘ldi deb belgilandi</div>`}</div>`).join(""):`<p class="mut">Hali yo‘q. Vaziyat bo‘lganda yuqoridagi «Hozir vaziyat bo‘ldi» tugmasini bosing.</p>`;
+  const ids=(ni&&ni.ids.length?ni.ids:S.works.map(w=>w.c)).filter(id=>work(id));
+  return `<section class="band"><div class="wrap"><h2>Ertalabki niyat</h2><div class="card">${niyat}</div></div></section>
+  <section class="band"><div class="wrap"><h2>Bugungi lahzalar</h2>${mom}</div></section>
+  <section class="band" id="muh"><div class="wrap"><h2>Kechki muhosaba</h2><p class="mut">Uch savol: vaziyat bo‘ldimi, nima qildim, keyingi safar nima qilaman? Bu yerda baho yo‘q.</p>
+  ${ids.map(muhCard).join("")}
+  <div class="card"><label for="shukr" style="margin-top:0">Bugun nima uchun shukr qilaman?</label><textarea id="shukr" placeholder="Bitta ne’mat yetarli">${esc(d.shukr)}</textarea>
+  <div class="row" style="margin-top:10px"><button class="pri" id="shukrSave">Saqlash</button></div></div></div></section>`;
+}
+function muhCard(id){
+  const c=byId[id],m=day().muh[id]||{};
+  const ch=(k,v,t)=>`<button class="chip" data-m="${id}" data-k="${k}" data-v="${v}" aria-pressed="${k==="why"?(m.why||[]).includes(v):m[k]===v}">${t}</button>`;
+  let r="";
+  if(m.sit==="yoq")r="Vaziyat bo‘lmadi. Bu muvaffaqiyatsizlik emas, qaroringiz ertaga ham tayyor turadi.";
+  if(m.sit==="bilmadim")r="Balki payqamay qolgandirsiz. Ertaga vaziyatni aniqroq belgilang: qayerda, kim bilan, qaysi paytda?";
+  if(m.act==="qildim")r="Alhamdulillah, bu Allohning tavfiqi. Nima yordam berganini yozib qo‘ying, keyin o‘zingizga kerak bo‘ladi.";
+  if(m.act==="qisman")r="Boshladingiz, bu katta qadam. Qaysi joyida to‘xtab qolganingizni yozing.";
+  if(m.act==="odat")r="Eski odat ustun kelgani sizni yomon odam qilmaydi. Payqaganingiz o‘zgarishning boshi. Istig‘for aytib, keyingi safar nima qilishingizni yozing.";
+  const tips=(m.why||[]).map(w=>WHY.find(x=>x[0]===w)).filter(x=>x&&x[2]).map(x=>`<li>${x[2]}</li>`).join("");
+  return `<div class="card"><h3>${esc(c.n)}</h3><p class="small mut">Qaror: ${esc(work(id).p)}</p>
+  <label>Shunday vaziyat bo‘ldimi?</label><div class="row">${ch("sit","ha","Ha")}${ch("sit","yoq","Yo‘q")}${ch("sit","bilmadim","Bilmadim")}</div>
+  ${m.sit==="ha"?`<label>Nima qildim?</label><div class="row">${ch("act","qildim","Qarorimga amal qildim")}${ch("act","qisman","Qisman")}${ch("act","odat","Eski odat ustun keldi")}</div>`:""}
+  ${m.sit==="ha"&&m.act&&m.act!=="qildim"?`<label>Nima to‘sqinlik qildi?</label><div class="row">${WHY.map(w=>ch("why",w[0],w[1])).join("")}</div>`:""}
+  ${r?`<div class="reply">${r}${tips?`<ul style="margin:8px 0 0;padding-left:20px">${tips}</ul>`:""}</div>`:""}
+  ${m.sit==="ha"?`<label for="did-${id}">O‘z so‘zim bilan: nima bo‘ldi, men nima qildim?</label><textarea id="did-${id}" data-t="did" data-m="${id}">${esc(m.did)}</textarea>`:""}
+  ${m.sit?`<label for="nxt-${id}">Keyingi safar nima qilaman?</label><textarea id="nxt-${id}" data-t="next" data-m="${id}" placeholder="Masalan: tushlikdan oldin qarorimni bir o‘qib olaman">${esc(m.next)}</textarea>
+  <div class="row" style="margin-top:10px"><button class="pri" data-save="${id}">Saqlash</button></div>`:""}</div>`;
+}
+
+/* ---------- XARITA ---------- */
+let F={q:"",t:"all"};
+function tile(id){const c=byId[id];const on=work(id);return `<button class="tile" data-card="${id}"><b>${esc(c.n)}</b><span class="tag ${c.t}">${c.t==="x"?"Yaxshi xulq":"Illat"}</span><span class="tag">${c.g}</span>${on?'<span class="tag" style="background:var(--gold);color:#1a1400">Ustida ishlayapman</span>':""}<span style="margin-top:6px">${esc(c.d)}</span></button>`}
+function vXarita(){
+  const fl=[["all","Hammasi"],["x","Yaxshi xulqlar"],["i","Illatlar"],["Qalb","Qalb"],["Til","Til"],["Nafs","Nafs"],["Munosabat","Munosabat"]];
+  return `<section class="band"><div class="wrap"><label for="q" style="margin-top:0">Qidirish</label><input id="q" type="search" placeholder="Masalan: sabr, g‘iybat, jahl" value="${esc(F.q)}">
+  <div class="row" style="margin-top:12px" id="flt">${fl.map(f=>`<button class="chip" data-f="${f[0]}" aria-pressed="${F.t===f[0]}">${f[1]}</button>`).join("")}</div>
+  <div class="grid" id="tiles" style="margin-top:16px"></div></div></section>`;
+}
+function drawTiles(){
+  const q=F.q.toLowerCase().replace(/[‘’ʻʼ']/g,"");
+  const list=CARDS.filter(c=>(F.t==="all"||c.t===F.t||c.g===F.t)&&(!q||(c.n+" "+c.d+" "+(c.v||[]).join(" ")).toLowerCase().replace(/[‘’ʻʼ']/g,"").includes(q)));
+  $("#tiles").innerHTML=list.length?list.map(c=>tile(c.id)).join(""):`<p class="mut">Hech narsa topilmadi.</p>`;
+}
+function openCard(id){
+  const c=byId[id],w=work(id);
+  const sel=w?w.p:c.p[0];
+  const custom=w&&!c.p.includes(w.p);
+  const L=(t,a)=>a&&a.length?`<h3 style="margin-top:18px">${t}</h3><ul style="padding-left:20px;margin:6px 0">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+  $("#sheet").innerHTML=`<button class="x" data-close>Yopish</button>
+  <span class="tag ${c.t}">${c.t==="x"?"Yaxshi xulq":"Illat"}</span><span class="tag">${c.g}</span>
+  <h2 style="margin-top:10px">${esc(c.n)}</h2><p>${esc(c.d)}</p>
+  <h3 style="margin-top:18px">Manbalar</h3>${c.s.map(s=>`<blockquote>${esc(s[1])}<small>${esc(s[0])} · ma’nosi</small></blockquote>`).join("")}
+  <p class="small mut">Kitobda: «Riyozus solihiyn» — ${esc(c.k[0])}; «Ruhiy tarbiya» — ${esc(c.k[1])}. Bob nomlari taxminiy, aslidan tekshirib o‘qing.</p>
+  ${L("Qaysi vaziyatlarda uchraydi",c.v)}${L("Nimalar qo‘zg‘atadi",c.c)}${L("Davolash yo‘llari",c.m)}
+  <h3 style="margin-top:18px">${c.t==="i"?"Asta chekinish bosqichlari":"Rivojlantirish bosqichlari"}</h3><ol class="steps">${steps(c).map((s,i)=>`<li><i>${i+1}</i><span>${esc(s)}</span></li>`).join("")}</ol>
+  <h3 style="margin-top:18px">Qarorim</h3><p class="small mut">Bitta aniq vaziyat va bitta aniq harakat: «Agar ..., men ...»</p>
+  <div id="plans">${c.p.map((p,i)=>`<label style="font-weight:400;display:flex;gap:10px;align-items:flex-start"><input type="radio" name="pl" value="${i}" style="width:auto;margin-top:5px" ${!custom&&p===sel?"checked":""}><span>${esc(p)}</span></label>`).join("")}
+  <label style="font-weight:400;display:flex;gap:10px;align-items:flex-start"><input type="radio" name="pl" value="own" style="width:auto;margin-top:5px" ${custom?"checked":""}><span>O‘zim yozaman</span></label>
+  <textarea id="own" placeholder="Agar ..., men ...">${custom?esc(w.p):""}</textarea></div>
+  ${!w&&S.works.length>=2?`<p class="note">Sizda allaqachon ${S.works.length} ta ish bor. Ko‘pini birdan boshlamaslik tavsiya qilinadi, lekin qaror sizniki.</p>`:""}
+  <div class="row" style="margin-top:14px"><button class="pri" data-start="${id}">${w?"Qarorni yangilash":"Ustida ishlashni boshlash"}</button>${w?`<button class="ghost" data-stop="${id}">Bu ishni to‘xtatish</button>`:""}</div>
+  ${c.r&&c.r.length?`<h3 style="margin-top:22px">Bog‘liq xulqlar</h3><div class="row">${c.r.filter(x=>byId[x]).map(x=>`<button class="chip" data-card="${x}">${esc(byId[x].n)}</button>`).join("")}</div>`:""}`;
+  $("#ov").classList.add("on");$("#sheet").scrollTop=0;
+}
+
+/* ---------- YO'LIM ---------- */
+function vYolim(){
+  const keys=Object.keys(S.days).sort().reverse();
+  const works=S.works.map(w=>{
+    const c=byId[w.c],st=steps(c);
+    const notes=Object.keys(S.days).sort().map(k=>({k,m:S.days[k].muh[w.c]})).filter(x=>x.m&&x.m.did);
+    const first=notes[0],last=notes.length>1?notes[notes.length-1]:null;
+    return `<div class="card"><h3>${esc(c.n)}</h3><p class="small mut">${human(w.since)} dan beri · Qaror: ${esc(w.p)}</p>
+    <ol class="steps">${st.map((s,i)=>`<li class="${i<w.st?"done":i===w.st?"cur":""}"><i>${i+1}</i><span>${esc(s)}</span></li>`).join("")}</ol>
+    <div class="row">${w.st<st.length-1?`<button data-adv="${w.c}">Keyingi bosqichga tayyorman</button>`:`<span class="mut small">Oxirgi bosqich. Uni mustahkamlashda davom eting.</span>`}${w.st>0?`<button class="ghost" data-back="${w.c}">Oldingi bosqichga qaytish</button>`:""}</div>
+    ${first?`<h3 style="margin-top:16px">O‘zimdagi o‘zgarish</h3>${last?`<div class="cmp"><blockquote>${esc(first.m.did)}<small>Boshida, ${human(first.k)}</small></blockquote><blockquote>${esc(last.m.did)}<small>Yaqinda, ${human(last.k)}</small></blockquote></div>`:`<blockquote>${esc(first.m.did)}<small>${human(first.k)}</small></blockquote><p class="small mut">Yana yozuvlar bo‘lgach, boshidagi va hozirgi holatingizni yonma-yon ko‘rasiz.</p>`}`:""}</div>`;
+  }).join("");
+  const SIT={ha:"Vaziyat bo‘ldi",yoq:"Vaziyat bo‘lmadi",bilmadim:"Bilmadim"},ACT={qildim:"qarorga amal qildim",qisman:"qisman",odat:"eski odat ustun keldi"};
+  const log=keys.map(k=>{const d=S.days[k];const items=[];
+    Object.entries(d.muh).forEach(([id,m])=>{if(!m.sit||!byId[id])return;items.push(`<div><b>${esc(byId[id].n)}:</b> ${SIT[m.sit]}${m.act?", "+ACT[m.act]:""}.${m.did?" "+esc(m.did):""}${m.next?`<div class="small mut">Keyingi safar: ${esc(m.next)}</div>`:""}</div>`)});
+    d.moments.forEach(m=>items.push(`<div class="small">${esc(m.t)} · ${esc(byId[m.c]?.n)}${m.note?": "+esc(m.note):""}</div>`));
+    if(d.shukr)items.push(`<div class="small"><b>Shukr:</b> ${esc(d.shukr)}</div>`);
+    return items.length?`<div class="entry"><h4>${human(k)}</h4>${items.join("")}</div>`:""}).join("");
+  return `<section class="band"><div class="wrap"><h2>Ustida ishlayotganlarim</h2>${works||`<p class="mut">Hali tanlanmagan. <a href="#xarita">Xulqlar</a> bo‘limidan boshlang.</p>`}</div></section>
+  <section class="band"><div class="wrap"><h2>Kundalik</h2>${log||`<p class="mut">Muhosaba yozuvlari shu yerda yig‘iladi.</p>`}</div></section>`;
+}
+
+/* ---------- HAQIDA ---------- */
+function vHaqida(){
+  return `<section class="band"><div class="wrap">
+  <h2>Nima uchun bu ilova</h2><p>Kitobdan ko‘p narsa bilamiz, lekin jahl chiqqanda yoki davrada g‘iybat boshlanganda o‘sha bilim yodga kelmaydi. Ilova shu uzilishni kamaytirishga yordam beradi: bilimni bitta aniq qarorga aylantiradi, kerakli paytda eslatadi va muhosabani odatga aylantiradi. Hidoyat Allohdan, harakat insondan; ilova faqat yordamchi.</p>
+  <h2 style="margin-top:24px">Tamoyillar</h2><ol class="steps">${["Hech kimga «yaxshi» yoki «yomon» deb baho berilmaydi, ball va zanjir (streak) yo‘q.","Hech kim bilan solishtirilmaydi. Faqat o‘zingizning kechagi holatingiz bilan.","Vaziyat bo‘lmagan kun muvaffaqiyatsizlik emas.","Uddalay olmasangiz, ayblanmaysiz: nima to‘sqinlik qilganini tushunib, keyingi qadam yoziladi.","Hech qanday kuzatuv yo‘q: mikrofon ham, joylashuv ham. Siz o‘zingiz payqaysiz, o‘zingiz belgilaysiz."].map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join("")}</ol>
+  <h2 style="margin-top:24px">Manbalar haqida</h2>
+  <p class="note">Bu birinchi sinov versiyasi. Kartochkalardagi matnlar kitoblardan ko‘chirilmagan: ular o‘z so‘zimiz bilan qisqa mazmun, oyat va hadislarning ma’nosi hamda «Ruhiy tarbiya» (Shayx Muhammad Sodiq Muhammad Yusuf) va «Riyozus solihiyn» (Imom Navaviy) dagi tegishli mavzu ko‘rsatkichi. Oyat va hadislar ma’nolari, manba ko‘rsatkichlari va bob nomlari ulamo tomonidan tekshirilishi kerak. Diniy hukm uchun olimlarga murojaat qiling.</p>
+  <h2 style="margin-top:24px">Ma’lumotlaringiz</h2>
+  <p>Yozuvlaringiz faqat shu brauzerda saqlanadi, hech kimga yuborilmaydi. Brauzer tozalansa yoki boshqa qurilmadan ochilsa, ular ko‘rinmaydi. Shuning uchun vaqti-vaqti bilan zaxira nusxa oling.</p>
+  <div class="row"><button id="exp">Zaxira nusxani ko‘chirish</button><button id="impShow">Zaxiradan tiklash</button><button class="ghost" id="rst">Hammasini o‘chirish</button></div>
+  <div id="impBox"></div>
+  ${remSection()}
+  </div></section>`;
+}
+
+function remSection(){
+  const A=window.Android;
+  if(!A||!A.getDaily)return `<p class="small mut" style="margin-top:18px">Telefon bildirishnomalari Android ilovasida ishlaydi. Brauzerda «Oldindan eslatma» va «Hozir vaziyat bo‘ldi» tugmasidan foydalaning.</p>`;
+  let d;try{d=JSON.parse(A.getDaily())}catch(e){d={morning:{h:7,m:0,on:true},evening:{h:21,m:0,on:true}}}
+  const t=o=>String(o.h).padStart(2,"0")+":"+String(o.m).padStart(2,"0");
+  const r=(k,l,o)=>`<div class="card"><label style="font-weight:600;margin-top:0;display:flex;gap:10px;align-items:center"><input type="checkbox" id="${k}On" style="width:22px;height:22px" ${o.on?"checked":""}>${l}</label><input id="${k}T" type="time" value="${t(o)}" style="max-width:180px"></div>`;
+  return `<h2 style="margin-top:24px">Eslatmalar</h2><p class="mut">Telefoningizga har kuni yumshoq eslatma keladi. Ertalabki niyatda vaqt yozsangiz, o‘sha vaziyatdan 10 daqiqa oldin qaroringiz eslatiladi.</p>${r("morning","Ertalabki niyat",d.morning)}${r("evening","Kechki muhosaba",d.evening)}<button class="pri" id="remSave">Eslatmalarni saqlash</button>${A.version?`<h2 style="margin-top:24px">Versiya</h2><div class="row"><span>Ilova versiyasi: <b>${esc(A.version())}</b></span><button id="updChk">Yangilanishni tekshirish</button></div>`:""}`;
+}
+
+/* ---------- HOZIR ---------- */
+function openNow(pick){
+  const ids=S.works.map(w=>w.c);if(!ids.length)return;
+  const id=pick||(day().niyat?.ids?.[0])||ids[0];const c=byId[id],w=work(id);
+  $("#sheet").innerHTML=`<button class="x" data-close>Yopish</button><h2>To‘xta. Shoshilma.</h2>
+  ${ids.length>1?`<div class="row" style="margin-bottom:10px">${ids.map(x=>`<button class="chip" data-now="${x}" aria-pressed="${x===id}">${esc(byId[x].n)}</button>`).join("")}</div>`:""}
+  <div class="card"><b class="small mut">Qarorim</b><div style="font-family:Literata,serif;font-size:20px;line-height:1.3">${esc(w.p)}</div></div>
+  <ol class="steps">${(c.h||GEN_NOW).map((t,i)=>`<li><i>${i+1}</i><span>${esc(t)}</span></li>`).join("")}</ol>
+  <label for="nowNote">Qisqacha yozib qo‘yish (ixtiyoriy)</label><input id="nowNote" placeholder="Masalan: tushlikda, gapni boshqa mavzuga burdim">
+  <div class="row" style="margin-top:12px"><button class="pri" data-mom="${id}">Belgilab qo‘yish</button></div>
+  <p class="small mut">Kechqurun muhosabada bu lahzani eslaysiz.</p>`;
+  $("#ov").classList.add("on");
+}
+
+/* ---------- ROUTER ---------- */
+const VIEWS={bugun:vBugun,xarita:vXarita,yolim:vYolim,haqida:vHaqida};
+let cur="bugun";
+function render(){
+  const h=location.hash.slice(1);cur=VIEWS[h]?h:"bugun";
+  const now=new Date();$("#today").textContent=now.getDate()+"-"+OY[now.getMonth()];
+  hero(cur);$("#main").innerHTML=VIEWS[cur]();
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.dataset.v===cur?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  if(cur==="xarita")drawTiles();
+}
+function rerenderKeep(){const y=scrollY;render();scrollTo(0,y)}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,a");if(!t)return;
+  const D=t.dataset;
+  if(D.href){location.hash=D.href;return}
+  if(D.go){document.getElementById(D.go)?.scrollIntoView({behavior:"smooth"});return}
+  if(t.id==="nowBtn"){openNow();return}
+  if(D.now){openNow(D.now);return}
+  if(D.close!==undefined){$("#ov").classList.remove("on");return}
+  if(D.card){openCard(D.card);return}
+  if(D.f){F.t=D.f;document.querySelectorAll("#flt .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===F.t));drawTiles();return}
+  if(D.start){
+    const id=D.start,c=byId[id];const r=document.querySelector('input[name=pl]:checked');
+    let p=r?(r.value==="own"?$("#own").value.trim():c.p[+r.value]):c.p[0];
+    if(!p){toast("Qaroringizni yozing: «Agar ..., men ...»");return}
+    const w=work(id);if(w)w.p=p;else S.works.push({c:id,p,st:0,since:dkey()});
+    const d=day();if(d.niyat&&!w&&!d.niyat.ids.includes(id))d.niyat.ids.push(id);
+    save();$("#ov").classList.remove("on");toast(w?"Qaror yangilandi":"Bismillah. Qaroringiz «Bugun» bo‘limida");location.hash="#bugun";render();return}
+  if(D.stop){S.works=S.works.filter(w=>w.c!==D.stop);Object.values(S.days).forEach(d=>{if(d.niyat)d.niyat.ids=d.niyat.ids.filter(x=>x!==D.stop)});save();$("#ov").classList.remove("on");toast("To‘xtatildi. Yozuvlaringiz kundalikda qoladi");render();return}
+  if(t.parentElement?.id==="niIds"){t.setAttribute("aria-pressed",t.getAttribute("aria-pressed")!=="true");return}
+  if(t.id==="niSave"){const ids=[...document.querySelectorAll("#niIds .chip[aria-pressed=true]")].map(b=>b.dataset.id);
+    if(!ids.length){toast("Kamida bitta qarorni tanlang");return}
+    day().niyat={ids,where:$("#niWhere").value.trim(),when:$("#niWhen").value,t:hm()};save();
+    {const n=day().niyat;if(window.Android&&n.when){const [hh,mm]=n.when.split(":").map(Number);const at=new Date();at.setHours(hh,mm-10,0,0);
+      const q=n.ids.map(i=>work(i)?.p).filter(Boolean).join(" ");try{window.Android.scheduleOnce(at.getTime(),"Oldindan eslatma"+(n.where?": "+n.where:""),q)}catch(e){}}}toast("Niyatingiz qabul bo‘lsin");rerenderKeep();return}
+  if(t.id==="niEdit"){day().niyat.edit=true;rerenderKeep();delete day().niyat.edit;return}
+  if(D.m&&D.k){const m=day().muh[D.m]||(day().muh[D.m]={});
+    keepText(D.m,m);
+    if(D.k==="why"){m.why=m.why||[];m.why=m.why.includes(D.v)?m.why.filter(x=>x!==D.v):[...m.why,D.v]}
+    else{m[D.k]=m[D.k]===D.v?undefined:D.v;if(D.k==="sit"&&m.sit!=="ha"){delete m.act;m.why=[]}if(D.k==="act"&&m.act==="qildim")m.why=[]}
+    save();rerenderKeep();return}
+  if(D.save){const m=day().muh[D.save]||(day().muh[D.save]={});keepText(D.save,m);save();toast("Saqlandi. Alloh qabul qilsin");rerenderKeep();return}
+  if(t.id==="shukrSave"){day().shukr=$("#shukr").value.trim();save();toast("Alhamdulillah");return}
+  if(D.mom){day().moments.push({c:D.mom,t:hm(),note:$("#nowNote").value.trim()});save();$("#ov").classList.remove("on");toast("Belgilandi. Qaroringizda sobit bo‘ling");rerenderKeep();return}
+  if(D.adv){const w=work(D.adv);w.st++;save();toast("Keyingi bosqich. Shoshilmasdan");rerenderKeep();return}
+  if(D.back){const w=work(D.back);w.st=Math.max(0,w.st-1);save();toast("Bu ham tarbiyaning bir qismi");rerenderKeep();return}
+  if(t.id==="updChk"){window.Android.checkUpdate();toast("Tekshirilmoqda...");return}
+  if(t.id==="remSave"){["morning","evening"].forEach(k=>{const [h,m]=($("#"+k+"T").value||"07:00").split(":").map(Number);window.Android.setDaily(k,h,m,$("#"+k+"On").checked)});toast("Eslatmalar saqlandi");return}
+  if(t.id==="exp"&&window.Android){window.Android.copy(JSON.stringify(S));return}
+  if(t.id==="exp"){navigator.clipboard?.writeText(JSON.stringify(S)).then(()=>toast("Nusxa olindi. Uni xavfsiz joyga saqlang"),()=>toast("Ko‘chirib bo‘lmadi"));return}
+  if(t.id==="impShow"){$("#impBox").innerHTML=`<label for="impTxt">Zaxira matnini shu yerga qo‘ying</label><textarea id="impTxt"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="impDo">Tiklash</button></div>`;return}
+  if(t.id==="impDo"){try{const o=JSON.parse($("#impTxt").value);if(!o.works||!o.days)throw 0;S=o;save();toast("Tiklandi");render()}catch(err){toast("Matn noto‘g‘ri ko‘rinadi")}return}
+  if(t.id==="rst"){$("#impBox").innerHTML=`<div class="note" style="margin-top:10px">Barcha qarorlar va yozuvlar o‘chadi. Ishonchingiz komilmi?<div class="row" style="margin-top:8px"><button id="rstYes">Ha, o‘chirish</button><button class="ghost" id="rstNo">Yo‘q</button></div></div>`;return}
+  if(t.id==="rstYes"){S={works:[],days:{}};save();toast("O‘chirildi");location.hash="#bugun";render();return}
+  if(t.id==="rstNo"){$("#impBox").innerHTML="";return}
+});
+function keepText(id,m){const a=document.getElementById("did-"+id),b=document.getElementById("nxt-"+id);if(a)m.did=a.value.trim();if(b)m.next=b.value.trim()}
+document.addEventListener("input",e=>{if(e.target.id==="q"){F.q=e.target.value;drawTiles()}});
+$("#ov").addEventListener("click",e=>{if(e.target.id==="ov")$("#ov").classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#ov").classList.remove("on")});
+addEventListener("hashchange",()=>{$("#ov").classList.remove("on");render();scrollTo(0,0)});
+
+function start(data){if(data&&data.works)S=data;else load();render()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+
+</script>
+</body>
+</html>
